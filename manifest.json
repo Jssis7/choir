@@ -1,11 +1,11 @@
 {
-  "name": "임마누엘 성가대",
-  "short_name": "임마누엘 성가대",
+  "name": "임마누엘 찬양대",
+  "short_name": "임마누엘 찬양대",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#191919",
   "theme_color": "#191919",
-  "description": "임마누엘 성가대 찬양과 앨범",
+  "description": "임마누엘 찬양대 찬양과 앨범",
   "orientation": "any",
   "prefer_related_applications": false,
   "icons": [

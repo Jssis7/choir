@@ -18,19 +18,25 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="임마누엘 성가대 찬양과 앨범">
+  <meta name="description" content="임마누엘 찬양대 찬양과 앨범">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="임마누엘 성가대">
+  <meta name="apple-mobile-web-app-title" content="임마누엘 찬양대">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>임마누엘 성가대</title>
-  <link rel="manifest" href="manifest.json">
+  <title>임마누엘 찬양대</title>
+  <link rel="manifest" href="manifest.json?v=immanuel-2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="임마누엘 찬양대">
+  <meta property="og:title" content="임마누엘 찬양대">
+  <meta property="og:description" content="임마누엘 찬양대의 찬양 영상과 사진 앨범을 만나보세요.">
+  <meta name="twitter:title" content="임마누엘 찬양대">
+  <meta name="twitter:description" content="임마누엘 찬양대의 찬양 영상과 사진 앨범을 만나보세요.">
 </head>
 <body style="background:#e7e9ee">
   <!--
@@ -91,18 +97,6 @@
   })();
   </script>
   <script src="flutter_bootstrap.js?v=414849825a" async></script>
-  <script>
-    window.addEventListener('flutter-first-frame', () => {
-      const badge = document.createElement('div');
-      badge.textContent = '성가대 웹 · 12.20 갤러리';
-      badge.style.cssText = 'position:fixed;z-index:2147483645;bottom:90px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#16203cef;color:white;padding:8px 16px;border-radius:24px;font:14px system-ui;pointer-events:none';
-      if (!sessionStorage.getItem('choir.gallery.414849825a')) {
-        document.body.appendChild(badge);
-        sessionStorage.setItem('choir.gallery.414849825a','1');
-        setTimeout(() => badge.remove(),3500);
-      }
-    }, {once:true});
-  </script>
 </body>
 </html>
 
