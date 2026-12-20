@@ -41,7 +41,57 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <style>
+    #outside,#help {font: 600 15px/1.5 system-ui,sans-serif;color:#172554;background:white;border:none}
+    #outside {position:fixed;z-index:2147483646;right:10px;top:8px;border-radius:20px;padding:8px 13px;box-shadow:0 1px 5px #0003;cursor:pointer}
+    #help {width:min(80vw,320px);max-height:75vh;padding:20px;border-radius:18px;box-sizing:border-box}
+    #help::backdrop {background:#0008}
+    #help p {font-size:16px;font-weight:400;color:#26334a}
+    #help button {width:100%;padding:12px;border:none;border-radius:10px;background:#253b78;color:white;font:inherit}
+  </style>
+  <button id="outside" hidden>크게 보기 ↗</button>
+  <dialog id="help" aria-labelledby="help-title">
+    <strong id="help-title">외부 브라우저로 열기</strong>
+    <p id="how"></p>
+    <form method="dialog"><button>닫기</button></form>
+  </dialog>
+  <script>
+  (() => {
+    const ua = navigator.userAgent;
+    if (!/KAKAOTALK/i.test(ua) || location.hostname !== 'jssis7.github.io' ||
+        !/^\/choir\/(index\.html)?$/.test(location.pathname)) return;
+    const button = document.getElementById('outside');
+    const help = document.getElementById('help');
+    const target = 'kakaotalk://web/openExternal?url=' +
+      encodeURIComponent('https://jssis7.github.io/choir/');
+    document.getElementById('how').textContent = /android/i.test(ua)
+      ? '카카오톡 화면 오른쪽 아래 점 세 개(⋮)를 누른 뒤 ‘다른 브라우저로 열기’를 선택하세요.'
+      : '카카오톡 화면 위쪽의 주소나 더보기 메뉴를 누른 뒤 ‘다른 브라우저로 열기’ 또는 Safari를 선택하세요.';
+    let timer;
+    function attempt(manual) {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (manual && !document.hidden && !help.open) help.showModal();
+        else if (!manual) button.hidden = false;
+      }, 1400);
+      try { location.href = target; } catch (_) {}
+    }
+    button.onclick = () => attempt(true);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { clearTimeout(timer); if (help.open) help.close(); }
+      else button.hidden = false;
+    });
+    window.addEventListener('pageshow', e => { if (e.persisted) button.hidden = false; });
+    try {
+      const key = 'choir.openedExternally';
+      if (sessionStorage.getItem(key) || document.hidden) { button.hidden = false; return; }
+      sessionStorage.setItem(key, '1');
+    } catch (_) { button.hidden = false; return; }
+    attempt(false);
+  })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
+
 
