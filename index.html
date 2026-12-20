@@ -90,7 +90,19 @@
     attempt(false);
   })();
   </script>
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="flutter_bootstrap.js?v=414849825a" async></script>
+  <script>
+    window.addEventListener('flutter-first-frame', () => {
+      const badge = document.createElement('div');
+      badge.textContent = '성가대 웹 · 12.20 갤러리';
+      badge.style.cssText = 'position:fixed;z-index:2147483645;bottom:90px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#16203cef;color:white;padding:8px 16px;border-radius:24px;font:14px system-ui;pointer-events:none';
+      if (!sessionStorage.getItem('choir.gallery.414849825a')) {
+        document.body.appendChild(badge);
+        sessionStorage.setItem('choir.gallery.414849825a','1');
+        setTimeout(() => badge.remove(),3500);
+      }
+    }, {once:true});
+  </script>
 </body>
 </html>
 
